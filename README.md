@@ -1,108 +1,108 @@
-# 🏨 Hotel JMV - Sistema de Gestão Hoteleira
+# 🏨 Hotel JMV - Hotel Management System
 
-**Hotel JMV** é uma aplicação web modular desenvolvida em Python (Flask) para a gestão integral de uma unidade hoteleira. O sistema centraliza operações de Front-Office e Back-Office, desde a gestão de reservas e hóspedes até ao controlo financeiro e de recursos humanos.
+**Hotel JMV** is a modular web application developed in Python (Flask) for comprehensive hotel management. The system centralizes Front-Office and Back-Office operations, ranging from reservation and guest management to financial control and human resources.
 
-Projeto desenvolvido no âmbito do **CTeSP de Tecnologias Informáticas** (UAlg).
-
----
-
-## 🚀 Funcionalidades Principais
-
-O sistema está dividido em módulos funcionais para facilitar a manutenção e escalabilidade:
-
-### 🏠 Front-Office & Reservas
-* **Gestão de Reservas:** Criação, visualização e cancelamento de estadias.
-* **Gestão de Hóspedes:** Registo de clientes, histórico e perfis (incluindo fidelização).
-* **Gestão de Quartos:** Controlo de disponibilidade, tipologias e estado da limpeza.
-
-### 💼 Back-Office & Administração
-* **Recursos Humanos (Staff):** Gestão de equipas, turnos e funções administrativas.
-* **Financeiro:** Emissão de faturas, registo de consumos e relatórios básicos.
-* **Fornecedores:** Base de dados de parceiros e fornecedores do hotel.
-
-### 🛠️ Operações & Serviços
-* **Serviços:** Gestão de serviços extra (ex: SPA, Restaurante).
-* **Eventos:** Planeamento de eventos e conferências no hotel.
-* **Marketing:** Gestão de campanhas e análise de dados.
-* **Incidentes:** Registo e acompanhamento de avarias ou ocorrências.
+Project developed within the scope of the **CTeSP in Information Technologies** (UAlg).
 
 ---
 
-## 💻 Stack Tecnológico
+## 🚀 Key Features
+
+The system is organized into functional modules to ensure maintainability and scalability:
+
+### 🏠 Front-Office & Reservations
+* **Reservation Management:** Create, view, and cancel stays.
+* **Guest Management:** Client registration, history, and profiles (including loyalty programs).
+* **Room Management:** Availability control, room types, and housekeeping status.
+
+### 💼 Back-Office & Administration
+* **Human Resources (Staff):** Team management, shifts, and administrative roles.
+* **Financial:** Invoice issuance, consumption tracking, and basic reporting.
+* **Suppliers:** Database of hotel partners and suppliers.
+
+### 🛠️ Operations & Services
+* **Services:** Management of extra services (e.g., SPA, Restaurant).
+* **Events:** Planning of hotel events and conferences.
+* **Marketing:** Campaign management and data analysis.
+* **Incidents:** Logging and tracking of maintenance issues or occurrences.
+
+---
+
+## 💻 Tech Stack
 
 * **Backend:** Python 3 + Flask (Microframework).
-* **Base de Dados:** MySQL / MariaDB (com conector customizado).
+* **Database:** MySQL / MariaDB (with custom connector).
 * **Frontend:** HTML5, CSS3, Jinja2 (Templates).
-* **Containerização:** Docker & Docker Compose.
-* **IDE Recomendado:** PyCharm / VS Code.
+* **Containerization:** Docker & Docker Compose.
+* **Recommended IDE:** PyCharm / VS Code.
 
 ---
 
-## ⚙️ Instalação e Execução
+## ⚙️ Installation & Setup
 
-Existem duas formas de correr o projeto: via **Docker** (recomendado para consistência) ou **Manualmente**.
+You can run the project in two ways: via **Docker** (recommended for consistency) or **Manually**.
 
-### Opção A: Via Docker (Recomendado)
+### Option A: Via Docker (Recommended)
 
-Certifica-te que tens o Docker e Docker Compose instalados.
+Ensure you have Docker and Docker Compose installed.
 
-1.  **Clonar o repositório:**
+1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/teu-user/hotel_jmv.git](https://github.com/teu-user/hotel_jmv.git)
+    git clone [https://github.com/your-username/hotel_jmv.git](https://github.com/your-username/hotel_jmv.git)
     cd hotel_jmv
     ```
 
-2.  **Construir e iniciar os contentores:**
-    Este comando irá levantar a aplicação web e a base de dados automaticamente.
+2.  **Build and start containers:**
+    This command will set up both the web application and the database automatically.
     ```bash
     docker-compose up --build
     ```
 
-3.  **Aceder:**
-    Abre o browser em: `http://localhost:5000`
+3.  **Access:**
+    Open your browser at: `http://localhost:5000`
 
-### Opção B: Execução Manual (Local)
+### Option B: Manual Execution (Local)
 
-1.  **Criar ambiente virtual (Opcional, mas recomendado):**
+1.  **Create a virtual environment (Optional but recommended):**
     ```bash
     python -m venv venv
     source venv/bin/activate  # Linux/Mac
-    # ou
+    # or
     .\venv\Scripts\activate   # Windows
     ```
 
-2.  **Instalar dependências:**
+2.  **Install dependencies:**
     ```bash
     pip install -r requirements.txt
     ```
 
-3.  **Configurar Base de Dados:**
-    * Certifica-te que tens um servidor MySQL a correr.
-    * Importa o ficheiro `hotel_jmv_1.sql` ou `Exemplo Query Testar BD.sql` para a tua base de dados.
-    * Verifica o ficheiro `config.py` ou `database.py` para ajustar as credenciais de acesso à BD.
+3.  **Database Configuration:**
+    * Ensure a MySQL server is running.
+    * Import the file `hotel_jmv_1.sql` or `Exemplo Query Testar BD.sql` into your database.
+    * Check `config.py` or `database.py` to adjust database access credentials.
 
-4.  **Iniciar a aplicação:**
+4.  **Run the application:**
     ```bash
     python app.py
     ```
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📂 Project Structure
 
-A arquitetura segue o padrão MVC (Model-View-Controller) adaptado ao Flask:
+The architecture follows the MVC (Model-View-Controller) pattern adapted for Flask:
 
 ```text
 hotel_jmv/
-├── hotel_jmv_bd/          # Scripts SQL e backups da Base de Dados
-├── hotel_jmv_interface/   # Aplicação Principal
-│   ├── models/            # Lógica de dados (ex: guest_model.py, reservation_model.py)
-│   ├── routes/            # Controladores/Rotas (ex: main_routes.py, admin_routes.py)
-│   ├── templates/         # Interface Gráfica (HTML/Jinja2)
-│   ├── static/            # Arquivos estáticos (CSS, JS, Imagens)
-│   ├── app.py             # Ponto de entrada da aplicação
-│   ├── config.py          # Configurações do servidor
-│   └── database.py        # Gestor de conexões à BD
-├── Dockerfile             # Configuração da imagem Docker da App
-├── docker-compose.yaml    # Orquestração dos contentores (App + BD)
-└── requirements.txt       # Lista de dependências Python
+├── hotel_jmv_bd/          # SQL scripts and Database backups
+├── hotel_jmv_interface/   # Main Application
+│   ├── models/            # Data logic (e.g., guest_model.py, reservation_model.py)
+│   ├── routes/            # Controllers/Routes (e.g., main_routes.py, admin_routes.py)
+│   ├── templates/         # UI/Views (HTML/Jinja2)
+│   ├── static/            # Static files (CSS, JS, Images)
+│   ├── app.py             # Application entry point
+│   ├── config.py          # Server configuration
+│   └── database.py        # Database connection manager
+├── Dockerfile             # App Docker image configuration
+├── docker-compose.yaml    # Container orchestration (App + DB)
+└── requirements.txt       # Python dependencies list
