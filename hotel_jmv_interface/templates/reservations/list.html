@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Reservations</h2>
+    <a href="{{ url_for('reservations.new_reservation') }}" class="btn btn-primary">+ New Reservation</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for r in reservations %}
+                <tr>
+                    <td>#{{ r.id_reserva }}</td>
+                    <td class="fw-bold">{{ r.guest_name }}</td>
+                    <td>{{ r.room_number }}</td>
+                    <td>
+                        {% if r.status == 'ativa' %}
+                            <span class="badge bg-success">Active</span>
+                        {% elif r.status == 'pendente' %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif r.status == 'concluida' %}
+                            <span class="badge bg-secondary">Completed</span>
+                        {% elif r.status == 'cancelada' %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                            <span class="badge bg-light text-dark border">{{ r.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if r.status == 'pendente' %}
+                            <a href="{{ url_for('reservations.checkin', id=r.id_reserva) }}" class="btn btn-sm btn-outline-success">Check-In</a>
+                        {% elif r.status == 'ativa' %}
+                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#svc{{r.id_reserva}}">
+                                <i class="fas fa-cart-plus"></i> Service
+                            </button>
+                            <a href="{{ url_for('reservations.checkout', id=r.id_reserva) }}" class="btn btn-sm btn-outline-danger">Check-Out</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

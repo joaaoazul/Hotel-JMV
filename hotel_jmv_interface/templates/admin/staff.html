@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Staff</h2><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addS">Hire</button></div>
+<table class="table mt-3">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for s in employees %}
+        <tr><td>{{ s.nome }}</td><td>{{ s.email }}</td><td>{{ s.cargo }}</td>
+        <td><a href="{{ url_for('admin.delete_staff', id=s.id_func) }}" class="btn btn-sm btn-danger">Fire</a></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="modal fade" id="addS"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('admin.add_staff') }}" method="POST">
+<div class="modal-body"><input name="name" class="form-control mb-2" placeholder="Name"><input name="email" class="form-control mb-2" placeholder="Email"><input name="role" class="form-control" placeholder="Role"></div>
+<div class="modal-footer"><button class="btn btn-primary">Hire</button></div>
+</form></div></div>
+{% endblock %}

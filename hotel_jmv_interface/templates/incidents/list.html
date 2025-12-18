@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Maintenance & Incidents</h2><button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#addInc">Report Problem</button></div>
+<table class="table mt-3">
+    <thead><tr><th>ID</th><th>Room</th><th>Problem</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for i in incidents %}
+        <tr>
+            <td>#{{ i.id_incidente }}</td>
+            <td>{{ i.quarto or 'Geral' }}</td>
+            <td>{{ i.tipo }}</td>
+            <td>
+                {% if i.status == 'aberto' %}<span class="badge bg-danger">OPEN</span>
+                {% else %}<span class="badge bg-success">RESOLVED</span>{% endif %}
+            </td>
+            <td>
+                {% if i.status == 'aberto' %}
+                <a href="{{ url_for('incidents.resolve_incident', id=i.id_incidente) }}" class="btn btn-sm btn-success">Solve</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="modal fade" id="addInc"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('incidents.add_incident') }}" method="POST">
+    <div class="modal-header"><h5 class="modal-title">Report Incident</h5></div>
+    <div class="modal-body">
+        <label>Affected Room:</label>
+        <select name="room_id" class="form-select mb-2">
+            <option value=""> Common Area </option>
+            {% for r in rooms %}
+            <option value="{{ r.id_quarto }}">Room {{ r.numero }}</option>
+            {% endfor %}
+        </select>
+        <label>Problem Description:</label>
+        <textarea name="type" class="form-control" rows="3" required></textarea>
+    </div>
+    <div class="modal-footer"><button class="btn btn-danger">Report</button></div>
+</form></div></div>
+{% endblock %}

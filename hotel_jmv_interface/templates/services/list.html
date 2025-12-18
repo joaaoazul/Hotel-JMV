@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Services</h2><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSvc">Add</button></div>
+<table class="table mt-3">
+<thead><tr><th>Service</th><th>Price</th><th>Actions</th></tr></thead>
+<tbody>
+{% for s in services %}
+<tr>
+    <td>{{ s.nome_servico }}</td><td>{{ s.preco_servico }}€</td>
+    <td>
+        <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editS{{s.id_servico}}">Edit</button>
+        <a href="{{ url_for('services.delete_service', id=s.id_servico) }}" class="btn btn-sm btn-danger">Delete</a>
+    </td>
+</tr>
+<div class="modal fade" id="editS{{s.id_servico}}"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('services.update_service', id=s.id_servico) }}" method="POST">
+<div class="modal-body">
+    <input name="name" class="form-control mb-2" value="{{s.nome_servico}}">
+    <input name="price" class="form-control" value="{{s.preco_servico}}">
+</div>
+<div class="modal-footer"><button class="btn btn-warning">Update</button></div>
+</form></div></div>
+{% endfor %}
+</tbody></table>
+<div class="modal fade" id="addSvc"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('services.add_service') }}" method="POST">
+<div class="modal-body"><input name="name" class="form-control mb-2" placeholder="Name"><input name="price" class="form-control" placeholder="Price"></div>
+<div class="modal-footer"><button class="btn btn-primary">Save</button></div>
+</form></div></div>
+{% endblock %}

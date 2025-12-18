@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h2>Loyalty Program</h2>
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addP">
+        <i class="bi bi-star-fill"></i> Assign Points
+    </button>
+</div>
+
+{% if not programs %}
+    <div class="alert alert-info">There are no customers in the loyalty program yet.</div>
+{% else %}
+    <div class="card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Customer</th><th>Level</th><th>Points</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for p in programs %}
+                <tr>
+                    <td>{{ p.nome }}<br><small class="text-muted">{{ p.email }}</small></td>
+                    <td><span class="badge bg-secondary">{{ p.nivel }}</span></td>
+                    <td class="fw-bold text-success">{{ p.pontos }} pts</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editL{{p.id_fidelidade}}">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+
+                        <div class="modal fade" id="editL{{p.id_fidelidade}}"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('extra.update_loyalty', id=p.id_fidelidade) }}" method="POST">
+                            <div class="modal-header"><h5 class="modal-title">Edit Loyalty</h5></div>
+                            <div class="modal-body">
+                                <label>Total Points</label>
+                                <input type="number" name="pontos" class="form-control mb-3" value="{{p.pontos}}">
+                                <label>Level</label>
+                                <select name="nivel" class="form-select">
+                                    <option value="Basic" {% if p.nivel=='Basic' %}selected{% endif %}>Basic</option>
+                                    <option value="Silver" {% if p.nivel=='Silver' %}selected{% endif %}>Silver</option>
+                                    <option value="Gold" {% if p.nivel=='Gold' %}selected{% endif %}>Gold</option>
+                                    <option value="Platinum" {% if p.nivel=='Platinum' %}selected{% endif %}>Platinum</option>
+                                </select>
+                            </div>
+                            <div class="modal-footer"><button class="btn btn-warning">Save</button></div>
+                        </form></div></div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+
+<div class="modal fade" id="addP"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('extra.add_points') }}" method="POST">
+    <div class="modal-header"><h5 class="modal-title">Assign Points (New Record)</h5></div>
+    <div class="modal-body">
+        <label>Select the Customer</label>
+        <select name="guest_id" class="form-select mb-3">
+            {% for g in guests %}<option value="{{ g.id_cliente }}">{{ g.nome }} ({{ g.email }})</option>{% endfor %}
+        </select>
+        <label>Points to add</label>
+        <input type="number" name="points" class="form-control" required>
+    </div>
+    <div class="modal-footer"><button class="btn btn-success">Confirm</button></div>
+</form></div></div>
+{% endblock %}

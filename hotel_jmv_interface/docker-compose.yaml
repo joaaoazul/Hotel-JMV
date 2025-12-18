@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # =======================================================
+  # 1. SERVIÇO DE BASE DE DADOS (MariaDB)
+  # =======================================================
+  db:
+    image: mariadb:10.6
+    container_name: ctesp_mariadb
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      # --- CORREÇÃO AQUI ---
+      # Tens de definir uma password para o root, não pode ser vazia.
+      MARIADB_ROOT_PASSWORD: pass
+
+      # Define o nome da base de dados
+      MARIADB_DATABASE: hotel_jmv
+
+      # REMOVIDO: MARIADB_USER: root (Isto causava conflito, o root já existe)
+      # REMOVIDO: MARIADB_PASSWORD: (Não precisas disto se usares o root)
+
+    volumes:
+      - db_data:/var/lib/mysql
+      # Carrega o teu SQL para criar as tabelas
+      - ./hotel_jmv_1.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # =======================================================
+  # 2. SERVIÇO DE APLICAÇÃO WEB (Python/Interface)
+  # =======================================================
+  web:
+    build: .
+    container_name: ctesp_webapp
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - .:/code
+    depends_on:
+      - db
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USER: root
+      # --- CORREÇÃO AQUI ---
+      # A password tem de ser IGUAL à definida em cima (MARIADB_ROOT_PASSWORD)
+      DATABASE_PASS: pass
+      DATABASE_NAME: hotel_jmv
+
+volumes:
+  db_data: {}

@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold m-0 text-primary">General Dashboard</h2>
+        <p class="text-muted m-0">Welcome to Hotel JMV Management System</p>
+    </div>
+    
+    <div class="card border-0 shadow-sm px-3 py-2 d-flex flex-row align-items-center">
+        <span class="me-2 text-muted small fw-bold">DATABASE:</span>
+        {% if db_status %}
+            <span class="badge bg-success rounded-pill px-3"><i class="bi bi-check-circle-fill me-1"></i> ON</span>
+        {% else %}
+            <span class="badge bg-danger rounded-pill px-3"><i class="bi bi-x-circle-fill me-1"></i> ERROR</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3"><div class="card p-3 border-0 shadow-sm border-start border-5 border-success">
+        <div class="d-flex justify-content-between align-items-center">
+            <div><h3 class="fw-bold mb-0">{{ stats.disponivel }}</h3><span class="text-muted small fw-bold">AVAILABLE</span></div>
+            <i class="bi bi-door-open fs-1 text-success opacity-25"></i>
+        </div>
+    </div></div>
+    <div class="col-md-3"><div class="card p-3 border-0 shadow-sm border-start border-5 border-danger">
+        <div class="d-flex justify-content-between align-items-center">
+            <div><h3 class="fw-bold mb-0">{{ stats.ocupado }}</h3><span class="text-muted small fw-bold">BUSY</span></div>
+            <i class="bi bi-person-video3 fs-1 text-danger opacity-25"></i>
+        </div>
+    </div></div>
+    <div class="col-md-3"><div class="card p-3 border-0 shadow-sm border-start border-5 border-warning">
+        <div class="d-flex justify-content-between align-items-center">
+            <div><h3 class="fw-bold mb-0">{{ stats.limpeza }}</h3><span class="text-muted small fw-bold">CLEANING</span></div>
+            <i class="bi bi-stars fs-1 text-warning opacity-25"></i>
+        </div>
+    </div></div>
+    <div class="col-md-3"><div class="card p-3 border-0 shadow-sm border-start border-5 border-dark">
+        <div class="d-flex justify-content-between align-items-center">
+            <div><h3 class="fw-bold mb-0">{{ stats.manutencao }}</h3><span class="text-muted small fw-bold">MAINTENANCE</span></div>
+            <i class="bi bi-tools fs-1 text-dark opacity-25"></i>
+        </div>
+    </div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3"><h5 class="m-0 fw-bold"><i class="bi bi-clock-history me-2 text-primary"></i>Recent Bookings</h5></div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light"><tr><th>ID</th><th>Guest</th><th>Entry</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for r in reservations %}
+                        <tr>
+                            <td>#{{ r.id_reserva }}</td>
+                            <td class="fw-bold">{{ r.nome }}</td>
+                            <td>{{ r.data_entrada }}</td>
+                            <td>
+                                {% if r.status == 'ativa' %}<span class="badge bg-success">Active</span>
+                                {% elif r.status == 'pendente' %}<span class="badge bg-warning text-dark">Pending</span>
+                                {% else %}<span class="badge bg-secondary">{{ r.status }}</span>{% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-center text-muted py-4">No recent reservations.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer bg-white text-center"><a href="{{ url_for('reservations.list_reservations') }}" class="text-decoration-none small fw-bold">See All</a></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3"><h5 class="m-0 fw-bold"><i class="bi bi-wallet2 me-2 text-danger"></i>Pending Payments</h5></div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for i in invoices %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <div>
+                            <div class="fw-bold">{{ i.nome }}</div>
+                            <small class="text-muted">Invoice #{{ i.id_fatura }}</small>
+                        </div>
+                        <span class="badge bg-danger rounded-pill">{{ i.valor_final }} €</span>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item text-center text-muted py-4">All paid!</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card-footer bg-white text-center"><a href="{{ url_for('finance.dashboard') }}" class="text-decoration-none small fw-bold">Go to Financial</a></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Guests</h2><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addG">Add</button></div>
+<table class="table mt-3">
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>NIF</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for g in guests %}
+        <tr>
+            <td>{{ g.nome }}</td><td>{{ g.email }}</td><td>{{ g.telemovel }}</td><td>{{ g.nif }}</td>
+            <td>
+                <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editG{{g.id_cliente}}">Edit</button>
+                <a href="{{ url_for('guests.delete_guest', id=g.id_cliente) }}" class="btn btn-sm btn-danger">Del</a>
+                
+                <div class="modal fade" id="editG{{g.id_cliente}}"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('guests.update_guest', id=g.id_cliente) }}" method="POST">
+                <div class="modal-body text-start">
+                    <input name="name" class="form-control mb-2" value="{{g.nome}}">
+                    <input name="email" class="form-control mb-2" value="{{g.email}}">
+                    <input name="phone" class="form-control mb-2" value="{{g.telemovel}}">
+                    <input name="nif" class="form-control" value="{{g.nif}}">
+                </div>
+                <div class="modal-footer"><button class="btn btn-warning">Update</button></div>
+                </form></div></div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="modal fade" id="addG"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('guests.add_guest') }}" method="POST">
+<div class="modal-body"><input name="name" class="form-control mb-2" placeholder="Name"><input name="email" class="form-control mb-2" placeholder="Email"><input name="phone" class="form-control mb-2" placeholder="Phone"><input name="nif" class="form-control" placeholder="NIF"></div>
+<div class="modal-footer"><button class="btn btn-primary">Save</button></div>
+</form></div></div>
+{% endblock %}

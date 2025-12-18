@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Rooms</h2><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addR">Add Room</button></div>
+<div class="row g-3 mt-2">
+    {% for r in rooms %}
+    <div class="col-md-3">
+        <div class="card text-center p-3 border-top border-5 {% if r.estado=='disponivel' %}border-success{% else %}border-danger{% endif %}">
+            <h3>{{ r.numero }}</h3>
+            <p>{{ r.nome_tipo }} ({{ r.estado }})</p>
+            <div>
+                <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editR{{r.id_quarto}}">Edit</button>
+                <a href="{{ url_for('rooms.delete_room', id=r.id_quarto) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete room?')">X</a>
+            </div>
+        </div>
+        <div class="modal fade" id="editR{{r.id_quarto}}"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('rooms.update_room', id=r.id_quarto) }}" method="POST">
+            <div class="modal-body">
+                <input name="number" class="form-control mb-2" value="{{r.numero}}">
+                <input name="floor" class="form-control mb-2" value="{{r.andar}}">
+                <select name="status" class="form-select mb-2"><option value="disponivel">Available</option><option value="manutencao">Maintenance</option></select>
+                <select name="type_id" class="form-select">{% for t in types %}<option value="{{t.id_tipo}}" {% if t.id_tipo==r.id_tipo %}selected{% endif %}>{{t.nome_tipo}}</option>{% endfor %}</select>
+            </div>
+            <div class="modal-footer"><button class="btn btn-warning">Update</button></div>
+        </form></div></div>
+    </div>
+    {% endfor %}
+</div>
+<div class="modal fade" id="addR"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('rooms.add_room') }}" method="POST">
+<div class="modal-body"><input name="number" class="form-control mb-2" placeholder="# Room"><input name="floor" class="form-control mb-2" placeholder="Floor"><select name="type_id" class="form-select">{% for t in types %}<option value="{{t.id_tipo}}">{{t.nome_tipo}}</option>{% endfor %}</select></div>
+<div class="modal-footer"><button class="btn btn-primary">Save</button></div>
+</form></div></div>
+{% endblock %}

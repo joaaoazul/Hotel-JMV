@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Shifts (Staff)</h2><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addS">New Shift</button></div>
+<table class="table mt-3">
+    <thead><tr><th>Work shift</th><th>Time</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for s in shifts %}
+        <tr>
+            <td>{{ s.nome_turno }}</td>
+            <td>{{ s.hora_inicio }} - {{ s.hora_fim }}</td>
+            <td><a href="{{ url_for('extra.delete_shift', id=s.id_turno) }}" class="btn btn-sm btn-danger">X</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="modal fade" id="addS"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('extra.add_shift') }}" method="POST">
+    <div class="modal-body">
+        <input name="nome" class="form-control mb-2" placeholder="Nome Turno (ex: Manhã)" required>
+        <div class="row"><div class="col"><input type="time" name="inicio" class="form-control" required></div><div class="col"><input type="time" name="fim" class="form-control" required></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary">Criar</button></div>
+</form></div></div>
+{% endblock %}

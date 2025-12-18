@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h2>Corporate Contracts (B2B)</h2><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addC">New Contract</button></div>
+<div class="card shadow-sm">
+    <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light"><tr><th>Enterprise</th><th>Term</th><th>Discount</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for c in contracts %}
+            <tr>
+                <td class="fw-bold">{{ c.empresa }}</td>
+                <td>{{ c.inicio_vigencia }} <i class="bi bi-arrow-right-short"></i> {{ c.fim_vigencia or 'Indefinite' }}</td>
+                <td><span class="badge bg-success">-{{ c.desconto_padrao }}%</span></td>
+                <td>
+                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#edit{{c.id_contrato}}"><i class="bi bi-pencil"></i></button>
+                    <a href="{{ url_for('extra.delete_corporate', id=c.id_contrato) }}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+            <div class="modal fade" id="edit{{c.id_contrato}}"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('extra.update_corporate', id=c.id_contrato) }}" method="POST">
+                <div class="modal-header"><h5 class="modal-title">Edit Contract</h5></div>
+                <div class="modal-body">
+                    <input name="empresa" class="form-control mb-2" value="{{c.empresa}}" required>
+                    <div class="row"><div class="col"><label>Start</label><input type="date" name="inicio" class="form-control" value="{{c.inicio_vigencia}}" required></div>
+                    <div class="col"><label>End</label><input type="date" name="fim" class="form-control" value="{{c.fim_vigencia}}"></div></div>
+                    <label class="mt-2">Discount (%)</label><input type="number" step="0.01" name="desconto" class="form-control" value="{{c.desconto_padrao}}">
+                </div>
+                <div class="modal-footer"><button class="btn btn-warning">Save Changes</button></div>
+            </form></div></div>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="addC"><div class="modal-dialog"><form class="modal-content" action="{{ url_for('extra.add_corporate') }}" method="POST">
+    <div class="modal-header"><h5 class="modal-title">New Contract</h5></div>
+    <div class="modal-body">
+        <input name="empresa" class="form-control mb-2" placeholder="Company Name" required>
+        <div class="row"><div class="col"><input type="date" name="inicio" class="form-control" required></div><div class="col"><input type="date" name="fim" class="form-control"></div></div>
+        <input type="number" step="0.01" name="desconto" class="form-control mt-2" placeholder="Discount %">
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary">Create</button></div>
+</form></div></div>
+{% endblock %}
